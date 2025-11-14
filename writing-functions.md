@@ -91,3 +91,80 @@ z_scores(c(TRUE, TRUE, FALSE, TRUE))
 ```
 
     ## Error in z_scores(c(TRUE, TRUE, FALSE, TRUE)): Input must be numeric
+
+## Multiple outputs
+
+``` r
+mean_and_sd = function(x) {
+  if (!is.numeric(x)) {
+    stop("Input must be numeric")
+  }
+  
+  if (length(x) <3){
+    stop("Input must have at least 3 numbers")
+  }
+  
+  mean_x = mean(x)
+  sd_x = sd(x)
+  
+  tibble(
+     mean_x = mean(x),
+      sd_x = sd(x) 
+  )
+
+}
+```
+
+check if function works
+
+``` r
+x_vec = rnorm(1000)
+mean_and_sd(x_vec)
+```
+
+    ## # A tibble: 1 × 2
+    ##    mean_x  sd_x
+    ##     <dbl> <dbl>
+    ## 1 -0.0196  1.04
+
+## Multiple inputs
+
+``` r
+sim_data = 
+  tibble(
+      x = rnorm(n= 100, mean = 4, sd = 3)
+  )
+  
+  sim_data |> 
+    summarize(
+      mean = mean(x),
+      sd = sd(x)
+    )
+```
+
+    ## # A tibble: 1 × 2
+    ##    mean    sd
+    ##   <dbl> <dbl>
+    ## 1  3.98  2.91
+
+``` r
+sim_mean_sd = function(samp_size, mu, sigma) {
+  sim_data = 
+    tibble(
+      x = rnorm(n= samp_size, mean = mu, sd = sigma)
+    )
+  
+  sim_data |> 
+    summarize(
+      mean = mean(x),
+      sd = sd(x)
+    )
+}
+
+sim_mean_sd(100, 6, 3)
+```
+
+    ## # A tibble: 1 × 2
+    ##    mean    sd
+    ##   <dbl> <dbl>
+    ## 1  5.81  3.21
